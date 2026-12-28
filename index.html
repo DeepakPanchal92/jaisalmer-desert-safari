@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Jaisalmer's golden dunes with camel safaris, desert sunsets and overnight desert experiences.">
+<meta name="theme-color" content="#713b19">
+<title>Desert Camel Safari | Jaisalmer, Rajasthan</title>
+<style>
+:root{--brown:#713b19;--gold:#ffc56e;--orange:#e68a27;--cream:#fff8ed;--sand:#f8e4c5;--ink:#333}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.6}
+header{position:relative;z-index:5;background:var(--brown);color:white;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+header h1{color:var(--gold);font-size:1.65rem}
+nav{display:flex;flex-wrap:wrap;gap:18px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover,nav a:focus-visible{color:var(--gold)}
+.hero{position:relative;min-height:570px;overflow:hidden;display:grid;place-items:center;text-align:center;color:white;padding:40px 20px;background:#713b19}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;transition:opacity 1.2s ease-in-out}
+.hero-slide.active{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.48)}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-weight:bold;margin-bottom:12px}
+.hero h2{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin-bottom:18px}
+.hero p{font-size:clamp(1.05rem,2.5vw,1.35rem);margin-bottom:28px}
+.btn{background:var(--orange);color:white;padding:12px 25px;text-decoration:none;border-radius:5px;display:inline-block;border:0;cursor:pointer;font-weight:bold}
+.btn:hover,.btn:focus-visible{background:#a95716}
+section{padding:58px 7%;text-align:center}
+section h2{color:var(--brown);margin-bottom:14px;font-size:clamp(1.8rem,4vw,2.2rem)}
+.section-intro{max-width:760px;margin:0 auto 28px}
+.slider{position:relative;max-width:1000px;height:480px;margin:auto;overflow:hidden;border-radius:12px;box-shadow:0 4px 15px #aaa;background:var(--brown)}
+.slides{display:flex;height:100%;transition:transform .5s ease-in-out}
+.slide{min-width:100%;height:100%;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-caption{position:absolute;bottom:0;left:0;width:100%;padding:35px 15px 25px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:1.35rem;font-weight:bold}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:white;border:0;border-radius:50%;width:46px;height:46px;font-size:24px;cursor:pointer;z-index:2}
+.slider-btn:hover{background:var(--orange)}.prev{left:14px}.next{right:14px}
+.dots{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dot{width:12px;height:12px;padding:0;background:#c9b7a3;border:0;border-radius:50%;cursor:pointer}
+.dot.active{background:var(--orange);transform:scale(1.25)}
+.slider-controls{margin-top:16px}
+.about p{max-width:780px;margin:auto;line-height:1.85}
+.packages{background:var(--sand)}
+.package-container{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin-top:28px}
+.card{background:white;width:min(100%,300px);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px #0002;padding-bottom:22px;display:flex;flex-direction:column;align-items:center}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{color:var(--brown);margin:16px 12px 8px}
+.card p{padding:0 18px;line-height:1.6;flex:1;margin-bottom:18px}
+.contact p{margin:10px}
+footer{background:var(--brown);color:white;text-align:center;padding:22px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){header{flex-direction:column;text-align:center;padding:16px 5%}nav{justify-content:center;gap:10px 16px}nav a{font-size:.92rem}.hero{min-height:490px}.slider{height:300px}.slide-caption{font-size:1rem;padding:28px 12px 18px}section{padding:44px 5%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><h1>Desert Camel Safari</h1><nav aria-label="Main navigation">
+<a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#packages">Packages</a><a href="#contact">Contact</a>
+</nav></header>
+<main>
+<section class="hero" id="home" aria-label="Jaisalmer desert safari">
+<div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+<div class="hero-content"><div class="eyebrow">Jaisalmer · Rajasthan · India</div><h2>Explore the Golden Desert</h2><p>Experience the Magic of Rajasthan Camel Safari</p><a href="#packages" class="btn">Explore Packages</a></div>
+</section>
+<section class="gallery" id="gallery"><h2>Our Desert Safari Gallery</h2><p class="section-intro">Explore beautiful moments from Rajasthan's golden dunes and desert adventures.</p>
+<div class="slider" id="gallerySlider"><div class="slides" id="slides"></div><button class="slider-btn prev" id="prevBtn" type="button" aria-label="Previous image">&#10094;</button><button class="slider-btn next" id="nextBtn" type="button" aria-label="Next image">&#10095;</button></div>
+<div class="dots" id="dots" aria-label="Choose gallery image"></div><div class="slider-controls"><button class="btn" id="pauseBtn" type="button">Pause Slider</button></div>
+</section>
+<section class="about" id="about"><h2>About Our Camel Safari</h2><p>Welcome to Desert Camel Safari! Enjoy an unforgettable journey through the beautiful golden sand dunes of Jaisalmer. Experience traditional camel rides, amazing sunsets, desert culture, folk music and delicious Rajasthani food. Make your Thar Desert adventure truly memorable with us.</p></section>
+<section class="packages" id="packages"><h2>Our Safari Packages</h2><p class="section-intro">Choose an experience and contact us to confirm availability, timings and pricing.</p>
+<div class="package-container">
+<article class="card"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" alt="Golden desert sand dunes" loading="lazy"><h3>Short Camel Safari</h3><p>Enjoy a memorable camel ride across the golden sand dunes.</p><a class="btn booking-link" data-package="Short Camel Safari" href="#contact">Enquire Now</a></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80" alt="Sunset over a desert landscape" loading="lazy"><h3>Sunset Camel Safari</h3><p>Experience the magical desert sunset and beautiful dune views.</p><a class="btn booking-link" data-package="Sunset Camel Safari" href="#contact">Enquire Now</a></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Scenic outdoor travel landscape" loading="lazy"><h3>Overnight Desert Safari</h3><p>Enjoy an overnight desert experience with traditional food and cultural programmes.</p><a class="btn booking-link" data-package="Overnight Desert Safari" href="#contact">Enquire Now</a></article>
+</div></section>
+<section class="contact" id="contact"><h2>Contact Us</h2><p>📍 Location: Jaisalmer, Rajasthan, India</p><p>📞 Phone: <a id="phoneLink" href="#">Add your phone number</a></p><p>✉ Email: <a id="emailLink" href="#">Add your email address</a></p><p style="margin-top:22px"><a class="btn" id="whatsappLink" href="#" target="_blank" rel="noopener">Book on WhatsApp</a></p></section>
+</main>
+<footer><p>© <span id="year"></span> Desert Camel Safari | Jaisalmer, Rajasthan</p></footer>
+<script>
+/* Replace these sample contact details before publishing. WhatsApp uses digits only with country code. */
+const BUSINESS={whatsapp:"919876543210",phoneDisplay:"+91 9876543210",phoneLink:"+919876543210",email:"info@desertsafari.com"};
+const galleryImages=[
+{url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=85",caption:"Golden Sand Dunes"},
+{url:"https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1600&q=85",caption:"Desert Sunset"},
+{url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",caption:"Discover the Great Outdoors"},
+{url:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=85",caption:"Unforgettable Travel Moments"}];
+// Hero background slideshow
+const heroSlidesContainer=document.getElementById("heroSlides");let heroCurrentSlide=0;
+galleryImages.forEach((image,index)=>{const slide=document.createElement("div");slide.className="hero-slide"+(index===0?" active":"");slide.style.backgroundImage=`url("${image.url}")`;heroSlidesContainer.appendChild(slide)});
+if(galleryImages.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){window.setInterval(()=>{const slides=heroSlidesContainer.querySelectorAll(".hero-slide");slides[heroCurrentSlide].classList.remove("active");heroCurrentSlide=(heroCurrentSlide+1)%slides.length;slides[heroCurrentSlide].classList.add("active")},5000)}
+// Gallery slideshow
+let currentSlide=0,autoSlideInterval=null,isPlaying=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,isHovering=false;
+const slidesContainer=document.getElementById("slides"),dotsContainer=document.getElementById("dots"),slider=document.getElementById("gallerySlider"),pauseBtn=document.getElementById("pauseBtn");
+function showSlide(index){if(!galleryImages.length)return;currentSlide=(index+galleryImages.length)%galleryImages.length;slidesContainer.style.transform=`translateX(-${currentSlide*100}%)`;dotsContainer.querySelectorAll(".dot").forEach((dot,i)=>{dot.classList.toggle("active",i===currentSlide);dot.setAttribute("aria-current",i===currentSlide?"true":"false")})}
+galleryImages.forEach((image,index)=>{const slide=document.createElement("div");slide.className="slide";const img=document.createElement("img");img.src=image.url;img.alt=image.caption;img.loading=index===0?"eager":"lazy";const caption=document.createElement("div");caption.className="slide-caption";caption.textContent=image.caption;slide.append(img,caption);slidesContainer.appendChild(slide);const dot=document.createElement("button");dot.className="dot";dot.type="button";dot.setAttribute("aria-label",`Go to image ${index+1}`);dot.addEventListener("click",()=>showSlide(index));dotsContainer.appendChild(dot)});
+function stopAutoSlide(){if(autoSlideInterval!==null){window.clearInterval(autoSlideInterval);autoSlideInterval=null}}
+function startAutoSlide(){stopAutoSlide();if(isPlaying&&!isHovering&&galleryImages.length>1)autoSlideInterval=window.setInterval(()=>showSlide(currentSlide+1),4500);pauseBtn.textContent=isPlaying?"Pause Slider":"Play Slider"}
+document.getElementById("prevBtn").addEventListener("click",()=>showSlide(currentSlide-1));document.getElementById("nextBtn").addEventListener("click",()=>showSlide(currentSlide+1));
+pauseBtn.addEventListener("click",()=>{isPlaying=!isPlaying;startAutoSlide()});
+slider.addEventListener("mouseenter",()=>{isHovering=true;stopAutoSlide()});slider.addEventListener("mouseleave",()=>{isHovering=false;startAutoSlide()});
+slider.addEventListener("focusin",()=>{isHovering=true;stopAutoSlide()});slider.addEventListener("focusout",()=>{isHovering=false;startAutoSlide()});
+showSlide(0);startAutoSlide();
+// Contact and WhatsApp booking links
+const digits=BUSINESS.whatsapp.replace(/\D/g,""),baseMessage=encodeURIComponent("Hello, I would like to enquire about your Jaisalmer camel safari.");
+document.getElementById("whatsappLink").href=`https://wa.me/${digits}?text=${baseMessage}`;
+document.getElementById("phoneLink").textContent=BUSINESS.phoneDisplay;document.getElementById("phoneLink").href=`tel:${BUSINESS.phoneLink}`;
+document.getElementById("emailLink").textContent=BUSINESS.email;document.getElementById("emailLink").href=`mailto:${BUSINESS.email}`;
+document.querySelectorAll(".booking-link").forEach(link=>{link.href=`https://wa.me/${digits}?text=${encodeURIComponent("Hello, I am interested in the "+link.dataset.package+" in Jaisalmer. Please share details and pricing.")}`;link.target="_blank";link.rel="noopener"});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
