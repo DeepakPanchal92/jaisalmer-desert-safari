@@ -71,9 +71,9 @@ footer{background:var(--brown);color:white;text-align:center;padding:22px}
 <section class="about" id="about"><h2>About Our Camel Safari</h2><p>Welcome to Desert Camel Safari! Enjoy an unforgettable journey through the beautiful golden sand dunes of Jaisalmer. Experience traditional camel rides, amazing sunsets, desert culture, folk music and delicious Rajasthani food. Make your Thar Desert adventure truly memorable with us.</p></section>
 <section class="packages" id="packages"><h2>Our Safari Packages</h2><p class="section-intro">Choose an experience and contact us to confirm availability, timings and pricing.</p>
 <div class="package-container">
-<article class="card"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" alt="Golden desert sand dunes" loading="lazy"><h3>Short Camel Safari</h3><p>Enjoy a memorable camel ride across the golden sand dunes.</p><a class="btn booking-link" data-package="Short Camel Safari" href="#contact">Enquire Now</a></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80" alt="Sunset over a desert landscape" loading="lazy"><h3>Sunset Camel Safari</h3><p>Experience the magical desert sunset and beautiful dune views.</p><a class="btn booking-link" data-package="Sunset Camel Safari" href="#contact">Enquire Now</a></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Scenic outdoor travel landscape" loading="lazy"><h3>Overnight Desert Safari</h3><p>Enjoy an overnight desert experience with traditional food and cultural programmes.</p><a class="btn booking-link" data-package="Overnight Desert Safari" href="#contact">Enquire Now</a></article>
+<article class="card"><img src="assets/milky-way-camp.webp" alt="Desert camp beneath the Milky Way" loading="lazy"><h3>Short Camel Safari</h3><p>Enjoy a memorable camel ride across the golden sand dunes.</p><a class="btn booking-link" data-package="Short Camel Safari" href="#contact">Enquire Now</a></article>
+<article class="card"><img src="assets/desert-sunrise.webp" alt="Sunrise over the Jaisalmer desert" loading="lazy"><h3>Sunset Camel Safari</h3><p>Experience the magical desert sunset and beautiful dune views.</p><a class="btn booking-link" data-package="Sunset Camel Safari" href="#contact">Enquire Now</a></article>
+<article class="card"><img src="assets/moonlit-desert.webp" alt="Moonlit desert camp" loading="lazy"><h3>Overnight Desert Safari</h3><p>Enjoy an overnight desert experience with traditional food and cultural programmes.</p><a class="btn booking-link" data-package="Overnight Desert Safari" href="#contact">Enquire Now</a></article>
 </div></section>
 <section class="contact" id="contact"><h2>Contact Us</h2><p>📍 Location: Jaisalmer, Rajasthan, India</p><p>📞 Phone: <a id="phoneLink" href="#">Add your phone number</a></p><p>✉ Email: <a id="emailLink" href="#">Add your email address</a></p><p style="margin-top:22px"><a class="btn" id="whatsappLink" href="#" target="_blank" rel="noopener">Book on WhatsApp</a></p></section>
 </main>
@@ -82,10 +82,9 @@ footer{background:var(--brown);color:white;text-align:center;padding:22px}
 /* Replace these sample contact details before publishing. WhatsApp uses digits only with country code. */
 const BUSINESS={whatsapp:"919876543210",phoneDisplay:"+91 9876543210",phoneLink:"+919876543210",email:"info@desertsafari.com"};
 const galleryImages=[
-{url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=85",caption:"Golden Sand Dunes"},
-{url:"https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1600&q=85",caption:"Desert Sunset"},
-{url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",caption:"Discover the Great Outdoors"},
-{url:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=85",caption:"Unforgettable Travel Moments"}];
+{url:"assets/milky-way-camp.webp",caption:"A Night Under the Milky Way"},
+{url:"assets/desert-sunrise.webp",caption:"Golden Desert Sunrise"},
+{url:"assets/moonlit-desert.webp",caption:"Moonlit Desert Experience"}];
 // Hero background slideshow
 const heroSlidesContainer=document.getElementById("heroSlides");let heroCurrentSlide=0;
 galleryImages.forEach((image,index)=>{const slide=document.createElement("div");slide.className="hero-slide"+(index===0?" active":"");slide.style.backgroundImage=`url("${image.url}")`;heroSlidesContainer.appendChild(slide)});
